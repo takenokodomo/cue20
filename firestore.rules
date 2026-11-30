@@ -1,4 +1,8 @@
 rules_version = '2';
+
+// profiles/{uid}: the public nickname only. Google account fields stay in Auth.
+// profiles/{uid}/saves/{postId}: the owner's bookmark and its server timestamp.
+// posts/{postId}: a public note with an immutable author, media range, and creation time.
 service cloud.firestore {
   match /databases/{database}/documents {
     function googleAccount() {
@@ -13,17 +17,32 @@ service cloud.firestore {
       return value is string && value.size() > 0 && value.size() <= maximum;
     }
 
+    function validProfile(data) {
+      return data.keys().hasOnly(['nickname']) && text(data.nickname, 24);
+    }
+
+    function validSave(data) {
+      return data.keys().hasOnly(['savedAt']) && data.savedAt is timestamp && data.savedAt == request.time;
+    }
+
+    function validPost(post) {
+      let fields = ['authorId', 'artist', 'audioUrl', 'createdAt', 'lyrics', 'note', 'start', 'title', 'videoId'];
+      return post.keys().hasOnly(fields) && post.keys().hasAll(fields) &&
+        post.authorId == request.auth.uid &&
+        text(post.title, 100) && text(post.artist, 80) && text(post.note, 200) &&
+        post.start is int && post.start >= 0 && post.start <= 86399 &&
+        post.lyrics is string && post.lyrics.size() <= 8000 &&
+        post.createdAt is timestamp && post.createdAt == request.time && validMedia(post);
+    }
+
     match /profiles/{uid} {
       allow get: if true;
-      allow create, update: if owner(uid) &&
-        request.resource.data.keys().hasOnly(['nickname']) &&
-        text(request.resource.data.nickname, 24);
+      allow create, update: if owner(uid) && validProfile(request.resource.data);
 
       match /saves/{postId} {
         allow read, delete: if owner(uid);
         allow create, update: if owner(uid) &&
-          request.resource.data.keys().hasOnly(['savedAt']) &&
-          request.resource.data.savedAt == request.time &&
+          validSave(request.resource.data) &&
           exists(/databases/$(database)/documents/profiles/$(uid)) &&
           exists(/databases/$(database)/documents/posts/$(postId));
       }
@@ -33,13 +52,7 @@ service cloud.firestore {
       allow get: if true;
       allow list: if request.query.limit <= 25;
       allow create: if googleAccount() && postId.matches('[A-Za-z0-9_-]{1,128}') &&
-        request.resource.data.keys().hasOnly(['authorId', 'artist', 'audioUrl', 'createdAt', 'lyrics', 'note', 'start', 'title', 'videoId']) &&
-        request.resource.data.authorId == request.auth.uid &&
-        exists(/databases/$(database)/documents/profiles/$(request.auth.uid)) &&
-        text(request.resource.data.title, 100) && text(request.resource.data.artist, 80) && text(request.resource.data.note, 200) &&
-        request.resource.data.start is int && request.resource.data.start >= 0 && request.resource.data.start <= 86399 &&
-        request.resource.data.lyrics is string && request.resource.data.lyrics.size() <= 8000 &&
-        request.resource.data.createdAt == request.time && validMedia(request.resource.data);
+        validPost(request.resource.data) && exists(/databases/$(database)/documents/profiles/$(request.auth.uid));
     }
 
     function validMedia(post) {

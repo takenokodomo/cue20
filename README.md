@@ -8,7 +8,7 @@
 
 1. Firebase で既存または新規のプロジェクトを開き、Web アプリを登録します。Web アプリの公開用構成から `apiKey`、`authDomain`、`projectId`、`appId` を控えます。
 2. Authentication のログイン方法で Google を有効にし、承認済みドメインに `takenokodomo.github.io` を追加します。ポップアップで Google アカウントを選びます。
-3. Cloud Firestore のデフォルトデータベースを作成します。`firebase.json`、`firestore.rules`、`firestore.indexes.json` があるディレクトリから `firebase deploy --only firestore --project <PROJECT_ID>` を実行し、ルールとインデックスを反映します。投稿は閲覧可能で、保存一覧は本人の Google アカウントだけが読めます。
+3. Cloud Firestore のデフォルトデータベースを作成します。`firebase.json`、`firestore.rules`、`firestore.indexes.json` があるディレクトリから `npx -y firebase-tools@latest deploy --only firestore --project <PROJECT_ID>` を実行し、ルールとインデックスを反映します。投稿は閲覧可能で、保存一覧は本人の Google アカウントだけが読めます。
 4. 公開用構成を `CUE20_FIREBASE_CONFIG` に JSON で設定し、`node scripts/build-pages.mjs` を実行します。出力先 `dist-pages/` の内容を公開リポジトリの `docs/` にコピーして `main` へプッシュします。GitHub の Pages の配信元は `main` の `/docs` に設定します。
 5. `https://takenokodomo.github.io/cue20/` を開いて Google ログイン、投稿、別アカウントでの閲覧と保存を確認します。友達にはこの URL を共有します。
 
