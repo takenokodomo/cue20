@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleAccount() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function owner(uid) {
+      return googleAccount() && request.auth.uid == uid;
+    }
+
+    function text(value, maximum) {
+      return value is string && value.size() > 0 && value.size() <= maximum;
+    }
+
+    match /profiles/{uid} {
+      allow get: if true;
+      allow create, update: if owner(uid) &&
+        request.resource.data.keys().hasOnly(['nickname']) &&
+        text(request.resource.data.nickname, 24);
+
+      match /saves/{postId} {
+        allow read, delete: if owner(uid);
+        allow create, update: if owner(uid) &&
+          request.resource.data.keys().hasOnly(['savedAt']) &&
+          request.resource.data.savedAt == request.time &&
+          exists(/databases/$(database)/documents/profiles/$(uid)) &&
+          exists(/databases/$(database)/documents/posts/$(postId));
+      }
+    }
+
+    match /posts/{postId} {
+      allow get: if true;
+      allow list: if request.query.limit <= 25;
+      allow create: if googleAccount() && postId.matches('[A-Za-z0-9_-]{1,128}') &&
+        request.resource.data.keys().hasOnly(['authorId', 'artist', 'audioUrl', 'createdAt', 'lyrics', 'note', 'start', 'title', 'videoId']) &&
+        request.resource.data.authorId == request.auth.uid &&
+        exists(/databases/$(database)/documents/profiles/$(request.auth.uid)) &&
+        text(request.resource.data.title, 100) && text(request.resource.data.artist, 80) && text(request.resource.data.note, 200) &&
+        request.resource.data.start is int && request.resource.data.start >= 0 && request.resource.data.start <= 86399 &&
+        request.resource.data.lyrics is string && request.resource.data.lyrics.size() <= 8000 &&
+        request.resource.data.createdAt == request.time && validMedia(request.resource.data);
+    }
+
+    function validMedia(post) {
+      return (post.audioUrl == null && post.videoId is string && post.videoId.matches('[A-Za-z0-9_-]{11}')) ||
+        (post.videoId == null && text(post.audioUrl, 1600) && post.audioUrl.matches('https://[^\\s]+'));
+    }
+  }
+}
