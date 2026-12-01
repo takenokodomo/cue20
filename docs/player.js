@@ -1,4 +1,4 @@
-import { CLIP_LENGTH, formatTime, lyricAt, youtubeLink } from './shared.js';
+import { CLIP_LENGTH, formatTime, lyricAt, youtubeLink } from './shared.js?v=389605a46c0e';
 
 let active;
 let youtubeApi;

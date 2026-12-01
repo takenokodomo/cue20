@@ -1,5 +1,5 @@
-import { CLIP_LENGTH } from './shared.js';
-import { sitePath } from './site-config.js';
+import { CLIP_LENGTH } from './shared.js?v=389605a46c0e';
+import { sitePath } from './site-config.js?v=389605a46c0e';
 
 export function createStories({ play, setBookmark, save, visitAuthor }) {
   const dialog = document.querySelector('#story-dialog');

@@ -1,8 +1,8 @@
-import { CLIP_LENGTH, MAX_START, audioSource, formatTime, parseLyrics, parseTime, youtubeId } from './shared.js';
-import { closePlayback, openPlayback } from './player.js';
-import { createStories } from './stories.js';
-import { firebaseConfig, googleMode, sitePath } from './site-config.js';
-import { request, signInWithGoogle, signOutFromGoogle } from './client-api.js';
+import { CLIP_LENGTH, MAX_START, audioSource, formatTime, parseLyrics, parseTime, youtubeId } from './shared.js?v=389605a46c0e';
+import { closePlayback, openPlayback } from './player.js?v=389605a46c0e';
+import { createStories } from './stories.js?v=389605a46c0e';
+import { firebaseConfig, googleMode, sitePath } from './site-config.js?v=389605a46c0e';
+import { request, signInWithGoogle, signOutFromGoogle } from './client-api.js?v=389605a46c0e';
 
 const $ = selector => document.querySelector(selector);
 const composeDialog = $('#compose-dialog');

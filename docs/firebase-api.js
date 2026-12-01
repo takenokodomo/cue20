@@ -1,5 +1,5 @@
-import { MAX_START, audioSource, parseLyrics, youtubeId } from './shared.js';
-import { lookupLyrics } from './lyrics-provider.js';
+import { MAX_START, audioSource, parseLyrics, youtubeId } from './shared.js?v=389605a46c0e';
+import { lookupLyrics } from './lyrics-provider.js?v=389605a46c0e';
 
 const sdk = 'https://www.gstatic.com/firebasejs/13.4.0';
 const pageSize = 24;

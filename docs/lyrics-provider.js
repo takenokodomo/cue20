@@ -1,4 +1,4 @@
-import { CLIP_LENGTH, MAX_START, lyricAt } from './shared.js';
+import { CLIP_LENGTH, MAX_START, lyricAt } from './shared.js?v=389605a46c0e';
 
 const provider = 'https://lrclib.net';
 const clientName = 'CUE20/1.0 (https://github.com/takenokodomo/cue20)';

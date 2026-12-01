@@ -13,7 +13,7 @@ GitHub Pages の `main` / `docs` で公開しています。Google ログイン�
 1. Firebase で既存または新規のプロジェクトを開き、Web アプリを登録します。Web アプリの公開用構成から `apiKey`、`authDomain`、`projectId`、`appId` を控えます。
 2. Authentication のログイン方法で Google を有効にし、承認済みドメインに `takenokodomo.github.io` を追加します。ポップアップで Google アカウントを選びます。
 3. Cloud Firestore のデフォルトデータベースを作成します。`firebase.json`、`firestore.rules`、`firestore.indexes.json` があるディレクトリから `npx -y firebase-tools@latest deploy --only firestore --project <PROJECT_ID>` を実行し、ルールとインデックスを反映します。投稿は閲覧可能で、保存一覧は本人の Google アカウントだけが読めます。
-4. 公開用構成を `CUE20_FIREBASE_CONFIG` に JSON で設定し、`node scripts/build-pages.mjs` を実行します。出力先 `dist-pages/` の内容を公開リポジトリの `docs/` にコピーして `main` へプッシュします。GitHub の Pages の配信元は `main` の `/docs` に設定します。
+4. `docs/site-config.js` に Web 用構成を設定します。GitHub の Pages の配信元は `main` の `/docs` に設定します。
 5. `https://takenokodomo.github.io/cue20/` を開いて Google ログイン、投稿、別アカウントでの閲覧と保存を確認します。友達にはこの URL を共有します。
 
 GitHub Pages が配信するのは画面です。Firebase の Web 用構成だけをブラウザに置きます。サービスアカウントの秘密鍵は、このサイトのビルドには不要です。
@@ -24,4 +24,4 @@ YouTube の投稿は20秒の公式埋め込みで試聴できます。共有で�
 
 ## ローカル開発
 
-Node.js 24 以上で `node scripts/dev.mjs` を実行すると、[ローカル開発版](http://127.0.0.1:4173/)を開けます。`node --test` で投稿・保存・20秒再生のテスト、`node scripts/build.mjs` で既存の Sites 向けビルドを実行します。ローカル SQLite、既存 Sites の D1、GitHub Pages 版の Firestore のデータはそれぞれ別です。
+GitHub Pages の公開版は上記 URL を開くだけで使えます。手元で画面を確認するときは静的ファイル用のサーバーで `docs/` を配信します。旧 Sites 版の D1 と GitHub Pages 版の Firestore のデータは別です。

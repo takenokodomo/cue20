@@ -1,11 +1,11 @@
-import { firebaseConfig, googleMode } from './site-config.js';
+import { firebaseConfig, googleMode } from './site-config.js?v=389605a46c0e';
 
 let driver;
 let initialization;
 
 function connect() {
   if (!firebaseConfig) throw new Error('Googleログインと共有データの設定を準備しています。');
-  initialization ||= import('./firebase-api.js').then(async ({ createFirebaseApi }) => {
+  initialization ||= import('./firebase-api.js?v=389605a46c0e').then(async ({ createFirebaseApi }) => {
     driver = await createFirebaseApi(firebaseConfig);
     return driver;
   }).catch(error => {
