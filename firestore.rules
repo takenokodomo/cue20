@@ -57,7 +57,7 @@ service cloud.firestore {
 
     function validMedia(post) {
       return (post.audioUrl == null && post.videoId is string && post.videoId.matches('[A-Za-z0-9_-]{11}')) ||
-        (post.videoId == null && text(post.audioUrl, 1600) && post.audioUrl.matches('https://[^\\s]+'));
+        (post.videoId == null && text(post.audioUrl, 1600) && post.audioUrl.matches('https://[^ ]+'));
     }
   }
 }

@@ -4,7 +4,11 @@
 
 公開 URL は [GitHub Pages の CUE20](https://takenokodomo.github.io/cue20/) です。投稿と「あとで聴く」を使うときは、Googleでログインしてニックネームを設定します。閲覧者にはニックネームが表示されます。
 
-## GitHub Pages と Google ログインを設定する
+## 公開構成
+
+GitHub Pages の `main` / `docs` で公開しています。Google ログインと Firestore のデフォルトデータベース（東京）を設定済みです。投稿はログインなしで閲覧でき、投稿と保存は Google ログインが必要です。サンプル投稿はありません。
+
+## 別の Firebase プロジェクトに接続する場合
 
 1. Firebase で既存または新規のプロジェクトを開き、Web アプリを登録します。Web アプリの公開用構成から `apiKey`、`authDomain`、`projectId`、`appId` を控えます。
 2. Authentication のログイン方法で Google を有効にし、承認済みドメインに `takenokodomo.github.io` を追加します。ポップアップで Google アカウントを選びます。
@@ -12,7 +16,7 @@
 4. 公開用構成を `CUE20_FIREBASE_CONFIG` に JSON で設定し、`node scripts/build-pages.mjs` を実行します。出力先 `dist-pages/` の内容を公開リポジトリの `docs/` にコピーして `main` へプッシュします。GitHub の Pages の配信元は `main` の `/docs` に設定します。
 5. `https://takenokodomo.github.io/cue20/` を開いて Google ログイン、投稿、別アカウントでの閲覧と保存を確認します。友達にはこの URL を共有します。
 
-GitHub Pages が配信するのは画面です。Google認証と投稿保存の初期設定が終わるまでは、設定準備中と表示されます。Firebase のWeb用構成だけをブラウザに置きます。サービスアカウントの秘密鍵は、このサイトのビルドには不要です。
+GitHub Pages が配信するのは画面です。Firebase の Web 用構成だけをブラウザに置きます。サービスアカウントの秘密鍵は、このサイトのビルドには不要です。
 
 ## 試聴と歌詞
 
